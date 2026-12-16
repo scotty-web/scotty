@@ -736,9 +736,9 @@ spec = do
       withServer (Scotty.get "/scotty" $ html "") .
         E.bracket (socket AF_UNIX Stream 0) close $ \sock -> do
           connect sock $ SockAddrUnix socketPath
-          _ <- send sock "GET /scotty HTTP/1.1\r\n\n"
+          _ <- send sock "GET /scotty HTTP/1.1\r\nHost: localhost\r\n\n"
           r1 <- recv sock 1024
-          _ <- send sock "GET /four-oh-four HTTP/1.1\r\n\n"
+          _ <- send sock "GET /four-oh-four HTTP/1.1\r\nHost: localhost\r\n\n"
           r2 <- recv sock 1024
           (BS.take (BS.length ok) r1, BS.take (BS.length no) r2) `shouldBe` (ok, no)
   where ok, no :: ByteString
