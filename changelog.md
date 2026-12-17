@@ -1,6 +1,7 @@
 ## Next
 
 * Added support for GHC 9.14, containers-0.8 (a boot lib).
+* Send a `Host` header in the unix socket test, which warp 3.4.19 and later require for HTTP/1.1 requests (#440).
 
 ### Breaking changes
 * Raise lower bounds for a lot of dependencies
